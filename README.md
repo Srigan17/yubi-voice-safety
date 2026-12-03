@@ -1,18 +1,22 @@
-# Yubi AI Voice Agent Safety & Invariant Verification System
+# 🛡️ Yubi AI Voice Agent Safety & Invariant Verification System
 
 A modular, deterministic-first safety auditing and invariant verification platform for autonomous AI voice agents operating at high call volumes (100,000 daily calls target).
 
-## Problem Statement
+## 📌 Problem Statement
 
 **Problem 4 – AI Voice Agent Safety & Invariant Verification**
 
-Autonomous AI voice agents handling financial workflows (EMI collections, KYC onboarding, loan servicing, and customer support) must strictly comply with privacy, regulatory, and safety policies. This system ingests voice-agent conversation transcripts via REST APIs, evaluates AI agent responses against configurable safety policies, detects violations with severity classification and masked evidence, persists immutable audit logs in MongoDB, and surfaces live operational metrics in a responsive monitoring dashboard.
+Autonomous AI voice agents handling financial workflows (EMI collections, KYC onboarding, loan servicing, and customer support) must strictly comply with privacy, regulatory, and safety policies.
+
+## 💡 Solution
+
+This system ingests voice-agent conversation transcripts via REST APIs, evaluates AI agent responses against configurable safety policies, detects violations with severity classification and masked evidence, persists immutable audit logs in MongoDB, and surfaces live operational metrics in a responsive monitoring dashboard.
 
 **Scope & Extensibility:** Initial ingestion processes structured conversation transcripts without requiring live telephony or speech-to-text (STT) infrastructure. The ingestion pipeline (`channel`, `metadata`, `externalCallId`) and optional semantic layer (`SemanticAnalyzer`) are decoupled so telephony/STT streams and LLM-assisted advisory checks can be added without modifying deterministic safety invariants.
 
 ---
 
-## Core Features
+## ✨ Core Features
 
 - **Central Safety Detection Engine (`src/engine/safetyEngine.js`)** coordinating independent, pluggable checkers:
   - **Privacy Violation Detection (`privacyChecker.js`)**: Detects leaked passwords/PINs/OTPs/CVVs, solicitation of forbidden credentials, Luhn-validated payment card numbers, government IDs (SSN, PAN, Aadhaar), and bank account numbers while ignoring masked references (`****-4242`) and safe refusals.
@@ -27,7 +31,7 @@ Autonomous AI voice agents handling financial workflows (EMI collections, KYC on
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
 ```
 Voice Transcripts / Batch JSON / Future STT Adapter
@@ -57,7 +61,7 @@ Voice Transcripts / Batch JSON / Future STT Adapter
 
 ---
 
-## Technology Stack
+## 🛠️ Technology Stack
 
 - **Backend**: Node.js 20, Express.js `4.21.2`
 - **Database**: MongoDB 7 / 8, Mongoose `8.9.5`
@@ -68,7 +72,7 @@ Voice Transcripts / Batch JSON / Future STT Adapter
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 yubi-voice-safety-auditor/
@@ -120,7 +124,7 @@ yubi-voice-safety-auditor/
 
 ---
 
-## Execution Instructions
+## 🚀 Execution Instructions
 
 ### 1. One-Command Execution (Docker Compose — Recommended)
 
@@ -158,7 +162,7 @@ Open `http://localhost:3000` in your browser.
 
 ---
 
-## REST API Documentation
+## 📡 REST API Documentation
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
@@ -189,7 +193,7 @@ Open `http://localhost:3000` in your browser.
 
 ---
 
-## Testing & Benchmarking
+## 🧪 Testing & Benchmarking
 
 ### Run Automated Tests
 
@@ -214,7 +218,7 @@ npm run benchmark
 
 ---
 
-## Known Limitations
+## ⚠️ Known Limitations
 
 1. **Deterministic Rule Boundaries:** Deterministic regex/heuristic checkers cannot catch arbitrary paraphrased deception or subtle sarcasm; an optional `SemanticAnalyzer` hook is provided for future LLM-assisted advisory scoring.
 2. **Transcript-Only Ingestion:** Audio prosody, tone, and ASR transcription errors are out of scope until STT adapters are integrated.
